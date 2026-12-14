@@ -20,7 +20,7 @@ helper function for loadCoverage and preprocessCoverage."><!-- mathjax --><scrip
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">derfinder</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.49.2</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.49.3</span>
       </span>
     </div>
 
@@ -236,7 +236,7 @@ statistics.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Filter the data</span></span></span>
 <span class="r-in"><span><span class="va">filt1</span> <span class="op">&lt;-</span> <span class="fu">filterData</span><span class="op">(</span><span class="va">DF</span>, <span class="fl">5</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-14 03:51:30 filterData: originally there were 10000 rows, now there</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-14 04:44:16 filterData: originally there were 10000 rows, now there</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span>   are 8300 rows. Meaning that 17 percent was filtered.</span>
 <span class="r-in"><span><span class="va">filt1</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $coverage</span>
@@ -263,7 +263,7 @@ statistics.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Filter again but only using the first two samples</span></span></span>
 <span class="r-in"><span><span class="va">filt2</span> <span class="op">&lt;-</span> <span class="fu">filterData</span><span class="op">(</span><span class="va">filt1</span><span class="op">$</span><span class="va">coverage</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>, <span class="fl">5</span>, index <span class="op">=</span> <span class="va">filt1</span><span class="op">$</span><span class="va">position</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-14 03:51:30 filterData: originally there were 8300 rows, now there</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-14 04:44:16 filterData: originally there were 8300 rows, now there</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span>   are 6924 rows. Meaning that 16.58 percent was filtered.</span>
 <span class="r-in"><span><span class="va">filt2</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $coverage</span>
