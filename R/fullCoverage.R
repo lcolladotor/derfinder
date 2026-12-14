@@ -118,10 +118,7 @@ fullCoverage <- function(
         idx, files, chrs, bai, chrlens, outputs, cutoff,
         mc.load, ...) {
         if (verbose) {
-            message(paste(
-                Sys.time(), "fullCoverage: processing chromosome",
-                chrs[idx]
-            ))
+            cli::cli_inform(c("i" = "{format(Sys.time())} fullCoverage: processing chromosome {chrs[idx]}"))
         }
         if (is.null(cutoff)) {
             res <- loadCoverage(

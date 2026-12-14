@@ -222,12 +222,17 @@ loadCoverage <- function(
         if (all(file.exists(bai))) {
             bList <- BamFileList(files, bai)
         } else {
-            stop("Not all BAM files have a BAM index. If the BAM index files are in a separate directory from the BAM files or are not named as 'bamFile.bam.bai' then consider using the 'bai' argument.")
+            cli::cli_abort(c(
+                "Not all BAM files have a BAM index.",
+                "i" = "If the BAM index files are in a separate directory from the BAM files or are not named as {.file bamFile.bam.bai}, then consider using the {.arg bai} argument."
+            ))
         }
     } else if (inputType == "BigWig") {
         bList <- BigWigFileList(files)
         if (.Platform$OS.type == "windows") {
-            warning("As of rtracklayer 1.25.16, BigWig is not supported on Windows. Thus loading data from BigWig files will most likely fail!")
+            cli::cli_warn(
+                "As of {.pkg rtracklayer} 1.25.16, BigWig is not supported on Windows. Thus loading data from BigWig files will most likely fail!"
+            )
         }
     }
 
@@ -237,10 +242,7 @@ loadCoverage <- function(
         ## This assumes that all the BAM files are from the same
         ## organism.
         if (verbose) {
-            message(paste(
-                Sys.time(),
-                "loadCoverage: finding chromosome lengths"
-            ))
+            cli::cli_inform(c("i" = "{format(Sys.time())} loadCoverage: finding chromosome lengths"))
         }
         if (inputType == "bam") {
             clengths <- scanBamHeader(bList[[1]])$targets
@@ -249,9 +251,10 @@ loadCoverage <- function(
         }
 
         if (!chr %in% names(clengths)) {
-            stop(paste(
-                "'chr' is not correctly specified. Valid options are:",
-                paste(names(clengths), collapse = ", ")
+            cli::cli_abort(c(
+                "{.arg chr} is not correctly specified.",
+                "x" = "You supplied {.val {chr}}.",
+                "i" = "Valid options are: {.val {names(clengths)}}."
             ))
         }
         chrlen <- clengths[chr]
@@ -308,10 +311,7 @@ loadCoverage <- function(
 
     ## Identify which bases pass the cutoff
     if (verbose) {
-        message(paste(
-            Sys.time(),
-            "loadCoverage: applying the cutoff to the merged data"
-        ))
+        cli::cli_inform(c("i" = "{format(Sys.time())} loadCoverage: applying the cutoff to the merged data"))
     }
 
     ## Rename the object to a name that will make more sense later
@@ -335,10 +335,7 @@ loadCoverage <- function(
 
         ## Print output name
         if (verbose) {
-            message(paste(
-                Sys.time(), "loadCoverage: saving the output file",
-                output
-            ))
+            cli::cli_inform(c("i" = "{format(Sys.time())} loadCoverage: saving the output file {output}"))
         }
 
         ## Save the DataFrame
@@ -366,10 +363,7 @@ loadCoverage <- function(
 
 .loadCoverageBAM <- function(file, param, chr, verbose, drop.D.ranges) {
     if (verbose) {
-        message(paste(
-            Sys.time(), "loadCoverage: loading BAM file",
-            path(file)
-        ))
+        cli::cli_inform(c("i" = "{format(Sys.time())} loadCoverage: loading BAM file {path(file)}"))
     }
 
     ## Read the BAM file and get the coverage. Extract only the
@@ -384,10 +378,7 @@ loadCoverage <- function(
 
 .loadCoverageBigWig <- function(range, file, chr, verbose) {
     if (verbose) {
-        message(paste(
-            Sys.time(), "loadCoverage: loading BigWig file",
-            path(file)
-        ))
+        cli::cli_inform(c("i" = "{format(Sys.time())} loadCoverage: loading BigWig file {path(file)}"))
     }
 
     ## Read the BAM file and get the coverage. Extract only the
@@ -407,7 +398,12 @@ loadCoverage <- function(
         Sys.sleep(runif(n = 1, min = 2, max = 5))
         N.TRIES <- N.TRIES - 1L
     }
-    if (N.TRIES == 0L) stop(conditionMessage(output))
+    if (N.TRIES == 0L) {
+        cli::cli_abort(
+            "Failed to load the BigWig file {.file {path(file)}} after 3 attempts.",
+            parent = output
+        )
+    }
 
     ## Done
     return(output[[chr]])

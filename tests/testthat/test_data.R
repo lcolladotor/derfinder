@@ -14,7 +14,7 @@ bogus <- rawFiles(datadir = datadir, samplepatt = "bw")
 test_that("Finding files", {
     expect_that(
         rawFiles(datadir = NULL, sampledirs = NULL),
-        throws_error("Either 'samplepatt' or 'sampledirs' must be non-NULL.")
+        throws_error("must be non-NULL")
     )
     expect_that(length(bogus), equals(0))
 })

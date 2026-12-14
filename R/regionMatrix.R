@@ -133,11 +133,18 @@ regionMatrix <- function(
 
     if (!runFilter) {
         if (totalMapped != targetSize) {
-            stop("When using 'runFilter' = FALSE the arguments 'totalMapped' and 'targetSize' are not used. If you have not normalized the data, please do so before running regionMatrix(runFilter = FALSE).")
+            cli::cli_abort(c(
+                "When using {.code runFilter = FALSE} the arguments {.arg totalMapped} and {.arg targetSize} are not used.",
+                "i" = "If you have not normalized the data, please do so before running {.code regionMatrix(runFilter = FALSE)}."
+            ))
         }
     } else {
         if (all(totalMapped == targetSize)) {
-            if (verbose) message("By using totalMapped equal to targetSize, regionMatrix() assumes that you have normalized the data already in fullCoverage(), loadCoverage() or filterData().")
+            if (verbose) {
+                cli::cli_inform(c(
+                    "i" = "By using {.arg totalMapped} equal to {.arg targetSize}, {.fn regionMatrix} assumes that you have normalized the data already in {.fn fullCoverage}, {.fn loadCoverage} or {.fn filterData}."
+                ))
+            }
         }
     }
 
@@ -146,7 +153,9 @@ regionMatrix <- function(
         if (!all(sapply(fullCov, function(x) {
             all(c("coverage", "position", "meanCoverage") %in% names(x))
         }))) {
-            stop("When 'runFilter' = FALSE, all the elements of 'fullCov' are expected to be the output from filterData(..., returnMean=TRUE) with some non-NULL 'cutoff'.")
+            cli::cli_abort(
+                "When {.code runFilter = FALSE}, all the elements of {.arg fullCov} are expected to be the output from {.code filterData(..., returnMean = TRUE)} with some non-NULL {.arg cutoff}."
+            )
         }
     }
 
@@ -184,7 +193,7 @@ regionMatrix <- function(
 
 
     if (verbose) {
-        message(paste(Sys.time(), "regionMatrix: processing", chr))
+        cli::cli_inform(c("i" = "{format(Sys.time())} regionMatrix: processing {chr}"))
     }
 
     ## Filter by 'one' or 'mean' and get mean coverage
@@ -256,17 +265,20 @@ regionMatrix <- function(
         currentStyle = currentStyle
     )
 
-    if (verbose) message(paste(Sys.time(), "regionMatrix: calculating coverageMatrix"))
+    if (verbose) cli::cli_inform(c("i" = "{format(Sys.time())} regionMatrix: calculating coverageMatrix"))
     covMat <- lapply(regionCov, colSums)
     covMat <- do.call(rbind, covMat)
 
-    if (verbose) message(paste(Sys.time(), "regionMatrix: adjusting coverageMatrix for 'L'"))
+    if (verbose) cli::cli_inform(c("i" = "{format(Sys.time())} regionMatrix: adjusting coverageMatrix for 'L'"))
     if (length(L) == 1) {
         covMat <- covMat / L
     } else if (length(L) == ncol(covMat)) {
         for (i in length(L)) covMat[, i] <- covMat[, i] / L[i]
     } else {
-        warning("Invalid 'L' value so it won't be used. It has to either be a integer/numeric vector of length 1 or length equal to the number of samples.")
+        cli::cli_warn(c(
+            "Invalid {.arg L} value so it won't be used.",
+            "i" = "{.arg L} has to be an integer or numeric vector of length 1 or with length equal to the number of samples."
+        ))
     }
 
     ## Finish

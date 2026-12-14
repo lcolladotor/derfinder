@@ -11,6 +11,8 @@ stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://
 status](http://www.bioconductor.org/shields/build/release/bioc/derfinder.svg)](https://bioconductor.org/checkResults/release/bioc-LATEST/derfinder)
 [![Bioc devel
 status](http://www.bioconductor.org/shields/build/devel/bioc/derfinder.svg)](https://bioconductor.org/checkResults/devel/bioc-LATEST/derfinder)
+[![R-universe
+checks](https://bioc.r-universe.dev/derfinder/badges/checks)](https://bioc.r-universe.dev/derfinder)
 [![Bioc downloads
 rank](https://bioconductor.org/shields/downloads/release/derfinder.svg)](http://bioconductor.org/packages/stats/bioc/derfinder/)
 [![Bioc
@@ -25,6 +27,7 @@ dependencies](https://bioconductor.org/shields/dependencies/release/derfinder.sv
 coverage](https://codecov.io/gh/lcolladotor/derfinder/branch/devel/graph/badge.svg)](https://codecov.io/gh/lcolladotor/derfinder?branch=devel)
 [![R build
 status](https://github.com/lcolladotor/derfinder/actions/workflows/check-bioc.yml/badge.svg)](https://github.com/lcolladotor/derfinder/actions/workflows/check-bioc.yml)
+[![r-universe](https://github.com/lcolladotor/derfinder/actions/workflows/r-universe.yml/badge.svg)](https://github.com/lcolladotor/derfinder/actions/workflows/r-universe.yml)
 [![GitHub
 issues](https://img.shields.io/github/issues/lcolladotor/derfinder)](https://github.com/lcolladotor/derfinder/issues)
 [![GitHub
@@ -48,7 +51,7 @@ Bioconductor](http://bioconductor.org/packages/derfinder) or at the
 ## Further documentation
 
 You can generate HTML reports from the results using **regionReport**
-available [here](https://github.com/lcolladotor/regionReport).
+available [here](https://github.com/leekgroup/regionReport).
 
 ## Installation instructions
 

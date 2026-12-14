@@ -89,7 +89,7 @@ annotateRegions <- function(regions, genomicState, annotate = TRUE, ...) {
     genomicState.list <- split(genomicState, genomicState$theRegion)
 
     if (verbose) {
-        message(paste(Sys.time(), "annotateRegions: counting"))
+        cli::cli_inform(c("i" = "{format(Sys.time())} annotateRegions: counting"))
     }
 
     countTable <- sapply(genomicState.list, function(x, ...) {
@@ -103,7 +103,7 @@ annotateRegions <- function(regions, genomicState, annotate = TRUE, ...) {
 
     if (annotate) {
         if (verbose) {
-            message(paste(Sys.time(), "annotateRegions: annotating"))
+            cli::cli_inform(c("i" = "{format(Sys.time())} annotateRegions: annotating"))
         }
 
         oo <- .runFunFormal(findOverlaps,

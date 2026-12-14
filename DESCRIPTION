@@ -2,8 +2,8 @@ Package: derfinder
 Type: Package
 Title: Annotation-agnostic differential expression analysis of RNA-seq data at
     base-pair resolution via the DER Finder approach
-Version: 1.48.0
-Date: 2025-07-21
+Version: 1.48.1
+Date: 2026-12-11
 Authors@R: c(person("Leonardo", "Collado-Torres", role = c("aut", "cre"), email
     = "lcolladotor@gmail.com", comment = c(ORCID = "0000-0003-2140-308X")),
     person(c("Alyssa", "C."), "Frazee", role = c("ctb"),
@@ -19,6 +19,7 @@ Imports:
     AnnotationDbi (>= 1.27.9),
     BiocParallel (>= 1.15.15),
     bumphunter (>= 1.9.2),
+    cli (>= 3.6.0),
     derfinderHelper (>= 1.1.0),
     Seqinfo (>= 0.99.2),
     GenomeInfoDb (>= 1.45.9),
@@ -30,6 +31,7 @@ Imports:
     IRanges (>= 2.3.23),
     methods,
     qvalue (>= 1.99.0),
+    rlang (>= 1.0.0),
     Rsamtools (>= 2.25.1),
     rtracklayer,
     S4Vectors (>= 0.23.19),
@@ -58,8 +60,9 @@ Description: This package provides functions for annotation-agnostic
     ChIP-seq peaks.
 License: Artistic-2.0
 LazyData: true
-URL: https://github.com/lcolladotor/derfinder
-BugReports: https://support.bioconductor.org/t/derfinder/
+URL: https://github.com/lcolladotor/derfinder,
+    https://lcolladotor.github.io/derfinder/
+BugReports: https://support.bioconductor.org/tag/derfinder
 biocViews: DifferentialExpression, Sequencing, RNASeq, ChIPSeq,
     DifferentialPeakCalling, Software, ImmunoOncology, Coverage
 RoxygenNote: 7.3.2

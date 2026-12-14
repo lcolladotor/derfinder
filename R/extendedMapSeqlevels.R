@@ -117,7 +117,10 @@ extendedMapSeqlevels <- function(
         guesses <- GenomeInfoDb:::.guessSpeciesStyle(seqnames)
         if (any(is.na(guesses))) {
             if (verbose) {
-                message("extendedMapSeqlevels: the 'seqnames' you supplied are currently not supported in GenomeInfoDb. Consider adding your genome by following the information at http://www.bioconductor.org/packages/release/bioc/vignettes/GenomeInfoDb/inst/doc/Accept-organism-for-GenomeInfoDb.pdf")
+                cli::cli_inform(c(
+                    "!" = "extendedMapSeqlevels: the {.arg seqnames} you supplied are currently not supported in {.pkg GenomeInfoDb}.",
+                    "i" = "Consider adding your genome by following the information at {.url http://www.bioconductor.org/packages/release/bioc/vignettes/GenomeInfoDb/inst/doc/Accept-organism-for-GenomeInfoDb.pdf}."
+                ))
             }
             return(seqnames)
         }
@@ -153,7 +156,10 @@ extendedMapSeqlevels <- function(
         ## Was able to guess the current species?
         if (is.na(species)) {
             if (verbose) {
-                message("extendedMapSeqlevels: the species could not be guessed. Consider supplying 'species'.")
+                cli::cli_inform(c(
+                    "!" = "extendedMapSeqlevels: the species could not be guessed.",
+                    "i" = "Consider supplying {.arg species}."
+                ))
             }
             return(seqnames)
         }
@@ -164,7 +170,10 @@ extendedMapSeqlevels <- function(
         ## Check species is supported
         if (length(which(names(supported) == species)) != 1) {
             if (verbose) {
-                message(paste("extendedMapSeqlevels: the 'species'", species, "is currently not supported in GenomeInfoDb. Check valid 'species' by running names(GenomeInfoDb::genomeStyles()). If it's not present, consider adding your genome by following the information at http://www.bioconductor.org/packages/release/bioc/vignettes/GenomeInfoDb/inst/doc/Accept-organism-for-GenomeInfoDb.pdf"))
+                cli::cli_inform(c(
+                    "!" = "extendedMapSeqlevels: the {.arg species} {.val {species}} is currently not supported in {.pkg GenomeInfoDb}.",
+                    "i" = "Check valid {.arg species} by running {.code names(GenomeInfoDb::genomeStyles())}. If it's not present, consider adding your genome by following the information at {.url http://www.bioconductor.org/packages/release/bioc/vignettes/GenomeInfoDb/inst/doc/Accept-organism-for-GenomeInfoDb.pdf}."
+                ))
             }
             return(seqnames)
         }
@@ -186,7 +195,10 @@ extendedMapSeqlevels <- function(
     ## Was able to guesss the current style?
     if (is.na(currentStyle) & guessedCurrent) {
         if (verbose) {
-            message("extendedMapSeqlevels: the current naming style could not be guessed. Consider supplying 'currentStyle'.")
+            cli::cli_inform(c(
+                "!" = "extendedMapSeqlevels: the current naming style could not be guessed.",
+                "i" = "Consider supplying {.arg currentStyle}."
+            ))
         }
         return(seqnames)
     }
@@ -198,7 +210,10 @@ extendedMapSeqlevels <- function(
     j <- grep(tolower(style), tolower(colnames(mapping)))
     if (length(j) != 1) {
         if (verbose) {
-            message(paste("extendedMapSeqlevels: the 'style'", style, "is currently not supported for the 'species'", species, "in GenomeInfoDb. Check valid naming styles by running GenomeInfoDb::genomeStyles(species). If it's not present, consider adding your genome by following the information at http://www.bioconductor.org/packages/release/bioc/vignettes/GenomeInfoDb/inst/doc/Accept-organism-for-GenomeInfoDb.pdf"))
+            cli::cli_inform(c(
+                "!" = "extendedMapSeqlevels: the {.arg style} {.val {style}} is currently not supported for the {.arg species} {.val {species}} in {.pkg GenomeInfoDb}.",
+                "i" = "Check valid naming styles by running {.code GenomeInfoDb::genomeStyles(species)}. If it's not present, consider adding your genome by following the information at {.url http://www.bioconductor.org/packages/release/bioc/vignettes/GenomeInfoDb/inst/doc/Accept-organism-for-GenomeInfoDb.pdf}."
+            ))
         }
         return(seqnames)
     }
@@ -215,7 +230,10 @@ extendedMapSeqlevels <- function(
     if (!guessedCurrent) {
         if (length(k) != 1) {
             if (verbose) {
-                message(paste("extendedMapSeqlevels: the 'currentStyle'", currentStyle, "is currently not supported for the 'species'", species, "in GenomeInfoDb. Check valid naming styles by running GenomeInfoDb::genomeStyles(species). If it's not present, consider adding your genome by following the information at http://www.bioconductor.org/packages/release/bioc/vignettes/GenomeInfoDb/inst/doc/Accept-organism-for-GenomeInfoDb.pdf"))
+                cli::cli_inform(c(
+                    "!" = "extendedMapSeqlevels: the {.arg currentStyle} {.val {currentStyle}} is currently not supported for the {.arg species} {.val {species}} in {.pkg GenomeInfoDb}.",
+                    "i" = "Check valid naming styles by running {.code GenomeInfoDb::genomeStyles(species)}. If it's not present, consider adding your genome by following the information at {.url http://www.bioconductor.org/packages/release/bioc/vignettes/GenomeInfoDb/inst/doc/Accept-organism-for-GenomeInfoDb.pdf}."
+                ))
             }
             return(seqnames)
         }
@@ -224,7 +242,9 @@ extendedMapSeqlevels <- function(
     ## Make the map
     seqnames <- mapping[match(seqnames, mapping[, k]), j]
     if (verbose & guessed) {
-        message(paste("extendedMapSeqlevels: sequence names mapped from", currentStyle, "to", style, "for species", species))
+        cli::cli_inform(c(
+            "i" = "extendedMapSeqlevels: sequence names mapped from {currentStyle} to {style} for species {species}"
+        ))
     }
     return(seqnames)
 }

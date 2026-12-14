@@ -147,7 +147,7 @@ mergeResults <- function(
         cutoffFstatUsed = cutoffFstatUsed, ...
     )
     if (verbose) {
-        message(paste(Sys.time(), "mergeResults: Saving options used"))
+        cli::cli_inform(c("i" = "{format(Sys.time())} mergeResults: Saving options used"))
     }
     save(optionsMerge, file = file.path(prefix, "optionsMerge.Rdata"))
 
@@ -161,7 +161,7 @@ mergeResults <- function(
     ## Actual processing
     for (chr in chrs) {
         if (verbose) {
-            message(paste(Sys.time(), "Loading chromosome", chr))
+            cli::cli_inform(c("i" = "{format(Sys.time())} Loading chromosome {chr}"))
         }
 
         ## Process the F-statistics
@@ -242,10 +242,7 @@ mergeResults <- function(
         if (!is.null(optionsStats)) {
             stopifnot(all(c("cutoffType", "cutoffFstat", "models") %in% names(optionsStats)))
             if (verbose) {
-                message(paste(
-                    Sys.time(),
-                    "mergeResults: calculating F-stat cutoff"
-                ))
+                cli::cli_inform(c("i" = "{format(Sys.time())} mergeResults: calculating F-stat cutoff"))
             }
             cutoffFstatUsed <- .calcFstatCutoff(
                 cutoffType = optionsStats$cutoffType,
@@ -255,17 +252,16 @@ mergeResults <- function(
             )
         } else {
             if (verbose) {
-                message("Neither 'cutoffFstatUsed' nor 'optionsStats' were supplied, so the FWER calculation step will be skipped.")
+                cli::cli_inform(c(
+                    "i" = "Neither {.arg cutoffFstatUsed} nor {.arg optionsStats} were supplied, so the FWER calculation step will be skipped."
+                ))
             }
         }
     }
     if (!is.null(cutoffFstatUsed)) {
         if (nrow(fullNullSummary) > 0) {
             if (verbose) {
-                message(paste(
-                    Sys.time(),
-                    "mergeResults: calculating FWER"
-                ))
+                cli::cli_inform(c("i" = "{format(Sys.time())} mergeResults: calculating FWER"))
             }
             stopifnot(!is.null(optionsStats))
             stopifnot("nPermute" %in% names(optionsStats))
@@ -281,19 +277,21 @@ mergeResults <- function(
             )
         } else {
             if (verbose) {
-                warning("No null regions were found, so the FWER calculation step will be skipped.")
+                cli::cli_warn(
+                    "No null regions were found, so the FWER calculation step will be skipped."
+                )
             }
         }
     }
 
     if (verbose) {
-        message(paste(Sys.time(), "mergeResults: Saving fullNullSummary"))
+        cli::cli_inform(c("i" = "{format(Sys.time())} mergeResults: Saving fullNullSummary"))
     }
     save(fullNullSummary, file = file.path(prefix, "fullNullSummary.Rdata"))
 
     ## Re-calculate p-values and q-values
     if (verbose) {
-        message(paste(Sys.time(), "mergeResults: Re-calculating the p-values"))
+        cli::cli_inform(c("i" = "{format(Sys.time())} mergeResults: Re-calculating the p-values"))
     }
 
     ## Sort by decreasing area
@@ -319,7 +317,7 @@ mergeResults <- function(
                 FALSE
             ))
         } else {
-            message(paste(Sys.time(), "mergeResults: skipping q-value calculation."))
+            cli::cli_inform(c("i" = "{format(Sys.time())} mergeResults: skipping q-value calculation."))
             qvalues <- rep(NA, length(fullRegions$pvalues))
             sigQval <- rep(NA, length(fullRegions$pvalues))
         }
@@ -329,13 +327,13 @@ mergeResults <- function(
 
     ## save GRanges version
     if (verbose) {
-        message(paste(Sys.time(), "mergeResults: Saving fullRegions"))
+        cli::cli_inform(c("i" = "{format(Sys.time())} mergeResults: Saving fullRegions"))
     }
     save(fullRegions, file = file.path(prefix, "fullRegions.Rdata"))
 
     ## Assign genomic states
     if (verbose) {
-        message(paste(Sys.time(), "mergeResults: assigning genomic states"))
+        cli::cli_inform(c("i" = "{format(Sys.time())} mergeResults: assigning genomic states"))
     }
     fullAnnotatedRegions <- annotateRegions(
         regions = fullRegions,
@@ -344,7 +342,7 @@ mergeResults <- function(
     )
 
     if (verbose) {
-        message(paste(Sys.time(), "mergeResults: Saving fullAnnotatedRegions"))
+        cli::cli_inform(c("i" = "{format(Sys.time())} mergeResults: Saving fullAnnotatedRegions"))
     }
     save(fullAnnotatedRegions, file = file.path(
         prefix,
@@ -353,18 +351,18 @@ mergeResults <- function(
 
     ## Save Fstats, Nullstats, and time info
     if (verbose) {
-        message(paste(Sys.time(), "mergeResults: Saving fullFstats"))
+        cli::cli_inform(c("i" = "{format(Sys.time())} mergeResults: Saving fullFstats"))
     }
     save(fullFstats, file = file.path(prefix, "fullFstats.Rdata"))
 
     if (verbose) {
-        message(paste(Sys.time(), "mergeResults: Saving fullTime"))
+        cli::cli_inform(c("i" = "{format(Sys.time())} mergeResults: Saving fullTime"))
     }
     save(fullTime, file = file.path(prefix, "fullTime.Rdata"))
 
     if (mergePrep) {
         if (verbose) {
-            message(paste(Sys.time(), "mergeResults: Saving fullCoveragePrep"))
+            cli::cli_inform(c("i" = "{format(Sys.time())} mergeResults: Saving fullCoveragePrep"))
         }
         save(fullCoveragePrep, file = file.path(
             prefix,

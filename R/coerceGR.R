@@ -66,7 +66,7 @@ coerceGR <- function(sample, fullCov, ...) {
 
 
     if (verbose) {
-        message(paste(Sys.time(), "coerceGR: coercing sample", sample))
+        cli::cli_inform(c("i" = "{format(Sys.time())} coerceGR: coercing sample {sample}"))
     }
 
     ## Define cluster

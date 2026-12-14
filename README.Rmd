@@ -19,6 +19,7 @@ knitr::opts_chunk$set(
 [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 [![Bioc release status](http://www.bioconductor.org/shields/build/release/bioc/derfinder.svg)](https://bioconductor.org/checkResults/release/bioc-LATEST/derfinder)
 [![Bioc devel status](http://www.bioconductor.org/shields/build/devel/bioc/derfinder.svg)](https://bioconductor.org/checkResults/devel/bioc-LATEST/derfinder)
+[![R-universe checks](https://bioc.r-universe.dev/derfinder/badges/checks)](https://bioc.r-universe.dev/derfinder)
 [![Bioc downloads rank](https://bioconductor.org/shields/downloads/release/derfinder.svg)](http://bioconductor.org/packages/stats/bioc/derfinder/)
 [![Bioc support](https://bioconductor.org/shields/posts/derfinder.svg)](https://support.bioconductor.org/tag/derfinder)
 [![Bioc history](https://bioconductor.org/shields/years-in-bioc/derfinder.svg)](https://bioconductor.org/packages/release/bioc/html/derfinder.html#since)
@@ -26,6 +27,7 @@ knitr::opts_chunk$set(
 [![Bioc dependencies](https://bioconductor.org/shields/dependencies/release/derfinder.svg)](https://bioconductor.org/packages/release/bioc/html/derfinder.html#since)
 [![Codecov test coverage](https://codecov.io/gh/lcolladotor/derfinder/branch/devel/graph/badge.svg)](https://codecov.io/gh/lcolladotor/derfinder?branch=devel)
 [![R build status](https://github.com/lcolladotor/derfinder/actions/workflows/check-bioc.yml/badge.svg)](https://github.com/lcolladotor/derfinder/actions/workflows/check-bioc.yml)
+[![r-universe](https://github.com/lcolladotor/derfinder/actions/workflows/r-universe.yml/badge.svg)](https://github.com/lcolladotor/derfinder/actions/workflows/r-universe.yml)
 [![GitHub issues](https://img.shields.io/github/issues/lcolladotor/derfinder)](https://github.com/lcolladotor/derfinder/issues)
 [![GitHub pulls](https://img.shields.io/github/issues-pr/lcolladotor/derfinder)](https://github.com/lcolladotor/derfinder/pulls)
 <!-- badges: end -->
@@ -39,7 +41,7 @@ For more information about `derfinder` check the vignettes [through Bioconductor
 ## Further documentation
 
 You can generate HTML reports from the results using __regionReport__ 
-available [here](https://github.com/lcolladotor/regionReport).
+available [here](https://github.com/leekgroup/regionReport).
 
 ## Installation instructions
 

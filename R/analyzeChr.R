@@ -159,10 +159,7 @@ analyzeChr <- function(
     ## pre-process the coverage data with automatic chunks
     ## depending on the number of cores
     if (verbose) {
-        message(paste(
-            Sys.time(),
-            "analyzeChr: Pre-processing the coverage data"
-        ))
+        cli::cli_inform(c("i" = "{format(Sys.time())} analyzeChr: Pre-processing the coverage data"))
     }
     prep <- preprocessCoverage(
         coverageInfo = coverageInfo,
@@ -182,7 +179,7 @@ analyzeChr <- function(
 
     ## Run calculateStats
     if (verbose) {
-        message(paste(Sys.time(), "analyzeChr: Calculating statistics"))
+        cli::cli_inform(c("i" = "{format(Sys.time())} analyzeChr: Calculating statistics"))
     }
     fstats <- calculateStats(
         coveragePrep = prep, models = models,
@@ -224,13 +221,12 @@ analyzeChr <- function(
 
     ## Calculate p-values and find regions
     if (verbose) {
-        message(paste(Sys.time(), "analyzeChr: Calculating pvalues"))
+        cli::cli_inform(c("i" = "{format(Sys.time())} analyzeChr: Calculating pvalues"))
     }
 
     if (verbose) {
-        message(paste(
-            Sys.time(), "analyzeChr: Using the following",
-            cutoffType, "cutoff for the F-statistics", cutoff
+        cli::cli_inform(c(
+            "i" = "{format(Sys.time())} analyzeChr: Using the following {cutoffType} cutoff for the F-statistics {cutoff}"
         ))
     }
 
@@ -257,7 +253,7 @@ analyzeChr <- function(
 
     ## Annotate
     if (verbose) {
-        message(paste(Sys.time(), "analyzeChr: Annotating regions"))
+        cli::cli_inform(c("i" = "{format(Sys.time())} analyzeChr: Annotating regions"))
     }
 
     if (!is.null(regions$regions) & runAnnotation) {
@@ -313,7 +309,9 @@ analyzeChr <- function(
     if (cutoffType == "empirical") {
         if (cutoffFstat == 1e-08) {
             cutoffFstat <- 0.99
-            warning("Switching 'cutoffFstat' to 0.99 as the user probably forgot to change its default value.")
+            cli::cli_warn(
+                "Switching {.arg cutoffFstat} to 0.99 as you probably forgot to change its default value."
+            )
         }
         cutoff <- quantile(as.numeric(fstats), cutoffFstat, na.rm = TRUE)
     } else if (cutoffType == "theoretical") {

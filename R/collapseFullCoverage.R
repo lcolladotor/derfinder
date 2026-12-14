@@ -68,7 +68,7 @@ collapseFullCoverage <- function(fullCov, colsubset = NULL, save = FALSE, ...) {
 
     ## Sort to reduce run lengths
     if (verbose) {
-        message(paste(Sys.time(), "collapseFullCoverage: Sorting fullCov"))
+        cli::cli_inform(c("i" = "{format(Sys.time())} collapseFullCoverage: Sorting fullCov"))
     }
     sortedFull <- lapply(fullCov, function(x) {
         sapply(x, sort)
@@ -76,10 +76,7 @@ collapseFullCoverage <- function(fullCov, colsubset = NULL, save = FALSE, ...) {
 
     ## Collapse chrs by sample
     if (verbose) {
-        message(paste(
-            Sys.time(),
-            "collapseFullCoverage: Collapsing chromosomes information by sample"
-        ))
+        cli::cli_inform(c("i" = "{format(Sys.time())} collapseFullCoverage: Collapsing chromosomes information by sample"))
     }
     samples <- names(sortedFull[[1]])
     collapsedFull <- vector("list", length(samples))
@@ -101,7 +98,7 @@ collapseFullCoverage <- function(fullCov, colsubset = NULL, save = FALSE, ...) {
     ## Save for future use if you want to use another quantile
     if (save) {
         if (verbose) {
-            message(paste(Sys.time(), "collapseFullCoverage: Saving collapsedFull"))
+            cli::cli_inform(c("i" = "{format(Sys.time())} collapseFullCoverage: Saving collapsedFull"))
         }
         save(collapsedFull, file = "collapsedFull.Rdata")
     }

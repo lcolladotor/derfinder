@@ -83,7 +83,7 @@ coverageToExon <- function(
     stopifnot("theRegion" %in% names(mcols(genomicState)))
 
     if (is.null(L)) {
-        stop("'L' has to be specified")
+        cli::cli_abort("{.arg L} must be specified.")
     }
 
     ## Advanged argumentsa
@@ -204,7 +204,7 @@ coverageToExon <- function(
     ## Define ChrStep function
     .coverageToExonChrStep <- function(z.DF, chr, e, L, verbose) {
         if (verbose) {
-            message(paste(Sys.time(), "coverageToExon: processing chromosome", chr))
+            cli::cli_inform(c("i" = "{format(Sys.time())} coverageToExon: processing chromosome {chr}"))
         }
 
         ## Transform to regular data.frame
@@ -221,7 +221,10 @@ coverageToExon <- function(
         } else if (length(L) == ncol(res)) {
             for (i in length(L)) res[, i] <- res[, i] / L[i]
         } else {
-            warning("Invalid 'L' value so it won't be used. It has to either be a integer/numeric vector of length 1 or length equal to the number of samples.")
+            cli::cli_warn(c(
+                "Invalid {.arg L} value so it won't be used.",
+                "i" = "{.arg L} has to be an integer or numeric vector of length 1 or with length equal to the number of samples."
+            ))
         }
 
         # done

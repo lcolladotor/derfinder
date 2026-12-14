@@ -145,7 +145,7 @@ preprocessCoverage <- function(
     if (!is.null(colsubset)) {
         ## Re-filter
         if (verbose) {
-            message(paste(Sys.time(), "preprocessCoverage: filtering the data"))
+            cli::cli_inform(c("i" = "{format(Sys.time())} preprocessCoverage: filtering the data"))
         }
         coverageInfo <- filterData(
             data = coverageInfo$coverage[
@@ -161,7 +161,10 @@ preprocessCoverage <- function(
     rm(coverageInfo)
 
     if (is.null(position)) {
-        stop("'coverageInfo$position' is NULL when it shouldn't be. Use a cutoff when loading the data with loadCoverage() or fullCoverage(). Alternatively, you can specify 'colsubset' such that preproccessCoverage() will run filterData() again.")
+        cli::cli_abort(c(
+            "{.code coverageInfo$position} is NULL when it shouldn't be.",
+            "i" = "Use a cutoff when loading the data with {.fn loadCoverage} or {.fn fullCoverage}. Alternatively, you can specify {.arg colsubset} such that {.fn preprocessCoverage} will run {.fn filterData} again."
+        ))
     }
 
     ## Get the positions and shorter variables
@@ -171,10 +174,7 @@ preprocessCoverage <- function(
     if (is.null(chunksize)) {
         chunksize <- ceiling(numrow / mc.cores)
         if (verbose) {
-            message(paste(
-                Sys.time(), "preprocessCoverage: using chunksize",
-                chunksize
-            ))
+            cli::cli_inform(c("i" = "{format(Sys.time())} preprocessCoverage: using chunksize {chunksize}"))
         }
     }
 
@@ -213,7 +213,7 @@ preprocessCoverage <- function(
 
     ## Split the data into appropriate chunks
     if (verbose) {
-        message(paste(Sys.time(), "preprocessCoverage: splitting the data"))
+        cli::cli_inform(c("i" = "{format(Sys.time())} preprocessCoverage: splitting the data"))
     }
     if (lastloop == 0) {
         split.len <- numrow

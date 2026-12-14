@@ -121,11 +121,11 @@ filterData <- function(
 
         ## Normalize to a given library size
         if (verbose) {
-            message(paste(Sys.time(), "filterData: normalizing coverage"))
+            cli::cli_inform(c("i" = "{format(Sys.time())} filterData: normalizing coverage"))
         }
         data <- mapply(function(x, d) x / d, data, mappedPerXM)
         if (verbose) {
-            message(paste(Sys.time(), "filterData: done normalizing coverage"))
+            cli::cli_inform(c("i" = "{format(Sys.time())} filterData: done normalizing coverage"))
         }
     }
 
@@ -148,7 +148,7 @@ filterData <- function(
 
             smoothMean <- .advanced_argument("smoothMean", FALSE, ...)
             if (smoothMean) {
-                if (verbose) message(paste(Sys.time(), "filterData: smoothing mean coverage"))
+                if (verbose) cli::cli_inform(c("i" = "{format(Sys.time())} filterData: smoothing mean coverage"))
                 newindex <- Rle(TRUE, length(meanCov))
                 meanCov <- derfinder:::.smootherFstats(fstats = meanCov, position = newindex, ...)
             }
@@ -199,19 +199,12 @@ filterData <- function(
     ## Info for the user
     if (verbose) {
         if (returnCoverage) {
-            message(paste(
-                Sys.time(), "filterData: originally there were",
-                length(data[[1]]), "rows, now there are", NROW(DF),
-                "rows. Meaning that", 100 - round(NROW(DF) / length(data[[1]]) *
-                    100, 2), "percent was filtered."
+            cli::cli_inform(c(
+                "i" = "{format(Sys.time())} filterData: originally there were {length(data[[1]])} rows, now there are {NROW(DF)} rows. Meaning that {100 - round(NROW(DF) / length(data[[1]]) * 100, 2)} percent was filtered."
             ))
         } else if (returnMean) {
-            message(paste(
-                Sys.time(), "filterData: originally there were",
-                length(data[[1]]), "rows, now there are",
-                length(meanCovFiltered), "rows. Meaning that", 100 -
-                    round(length(meanCovFiltered) / length(data[[1]]) *
-                        100, 2), "percent was filtered."
+            cli::cli_inform(c(
+                "i" = "{format(Sys.time())} filterData: originally there were {length(data[[1]])} rows, now there are {length(meanCovFiltered)} rows. Meaning that {100 - round(length(meanCovFiltered) / length(data[[1]]) * 100, 2)} percent was filtered."
             ))
         }
     }

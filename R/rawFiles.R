@@ -62,7 +62,7 @@ rawFiles <- function(
             full.names = FALSE
         )
     } else {
-        stop("Either 'samplepatt' or 'sampledirs' must be non-NULL.")
+        cli::cli_abort("Either {.arg samplepatt} or {.arg sampledirs} must be non-NULL.")
     }
 
     ## Tell R which are the BAM files

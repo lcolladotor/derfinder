@@ -72,7 +72,7 @@ sampleDepth <- function(collapsedFull, probs = c(0.5, 1), scalefac = 32, ...) {
 
 
     if (verbose) {
-        message(paste(Sys.time(), "sampleDepth: Calculating sample quantiles"))
+        cli::cli_inform(c("i" = "{format(Sys.time())} sampleDepth: Calculating sample quantiles"))
     }
     sampleQuant <- lapply(collapsedFull, .calcQuantile,
         nonzero = nonzero,
@@ -80,10 +80,7 @@ sampleDepth <- function(collapsedFull, probs = c(0.5, 1), scalefac = 32, ...) {
     )
 
     if (verbose) {
-        message(paste(
-            Sys.time(),
-            "sampleDepth: Calculating sample adjustments"
-        ))
+        cli::cli_inform(c("i" = "{format(Sys.time())} sampleDepth: Calculating sample adjustments"))
     }
     sampleDepths <- mapply(.sampleCorradaAdj, collapsedFull,
         sampleQuant,

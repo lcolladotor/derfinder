@@ -97,9 +97,7 @@ calculateStats <- function(coveragePrep, models, lowMemDir = NULL, ...) {
     # alternative model is very small.
     adjustF <- .advanced_argument("adjustF", 0, ...)
 
-    if (is.null(lowMemDir) & is.null(coveragePrep$coverageProcessed)) {
-        stop("preprocessCoverage() was used with a non-null 'lowMemDir', so please specify 'lowMemDir'.")
-    }
+    .check_lowMemDir(lowMemDir, coveragePrep$coverageProcessed)
 
     ## Define cluster
     BPPARAM <- define_cluster(...)
@@ -108,17 +106,24 @@ calculateStats <- function(coveragePrep, models, lowMemDir = NULL, ...) {
         ## Check that the columns match
         numcol <- ncol(coveragePrep$coverageProcessed)
         if (numcol != dim(models$mod)[1]) {
-            stop("The alternative model 'models$mod' is not compatible with the number of samples in 'coveragePrep$coverageProcessed'. Check the dimensions of the alternative model.")
+            cli::cli_abort(c(
+                "The alternative model {.code models$mod} is not compatible with the number of samples in {.code coveragePrep$coverageProcessed}.",
+                "x" = "{.code models$mod} has {dim(models$mod)[1]} rows but there are {numcol} samples.",
+                "i" = "Check the dimensions of the alternative model."
+            ))
         }
 
         if (length(coveragePrep$coverageProcessed) < bpworkers(BPPARAM)) {
-            warning("The number of chunks in coveragePrep$coverageProcessed is smaller than the number of cores selected. For using all the cores specified consider splitting the data into more chunks.")
+            cli::cli_warn(c(
+                "The number of chunks in {.code coveragePrep$coverageProcessed} is smaller than the number of cores selected.",
+                "i" = "To use all the cores you specified, consider splitting the data into more chunks."
+            ))
         }
     }
 
     ## Fit a model to each row (chunk) of database:
     if (verbose) {
-        message(paste(Sys.time(), "calculateStats: calculating the F-statistics"))
+        cli::cli_inform(c("i" = "{format(Sys.time())} calculateStats: calculating the F-statistics"))
     }
     fstats.output <- bplapply(coveragePrep$mclapplyIndex, fstats.apply,
         data = coveragePrep$coverageProcessed, mod = models$mod,

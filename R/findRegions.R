@@ -133,7 +133,9 @@ findRegions <- function(
     verbose <- .advanced_argument("verbose", TRUE, ...)
 
     if (maxClusterGap < maxRegionGap) {
-        warning("'maxClusterGap' is less than 'maxRegionGap' which nullifies it's intended use.")
+        cli::cli_warn(
+            "{.arg maxClusterGap} is less than {.arg maxRegionGap} which nullifies its intended use."
+        )
     }
 
     if (!basic) {
@@ -142,25 +144,24 @@ findRegions <- function(
         }
         if (smooth) {
             if (verbose) {
-                message(paste(Sys.time(), "findRegions: smoothing"))
+                cli::cli_inform(c("i" = "{format(Sys.time())} findRegions: smoothing"))
             }
             fstats <- .smootherFstats(fstats = fstats, position = position, weights = weights, smoothFunction = smoothFunction, ...)
         }
     } else {
-        if (smooth) warning("Ignoring 'smooth' = TRUE since 'basic' = TRUE")
+        if (smooth) {
+            cli::cli_warn("Ignoring {.code smooth = TRUE} since {.code basic = TRUE}.")
+        }
     }
 
 
     ## Identify the segments
     if (is.null(segmentIR)) {
         if (verbose) {
-            message(paste(
-                Sys.time(),
-                "findRegions: identifying potential segments"
-            ))
+            cli::cli_inform(c("i" = "{format(Sys.time())} findRegions: identifying potential segments"))
         }
         if (!any(position)) {
-            warning("Found no regions")
+            cli::cli_warn("Found no regions.")
             return(NULL)
         }
         segmentIR <- .clusterMakerRle(position,
@@ -171,10 +172,7 @@ findRegions <- function(
 
     ## Create the F-stats segments
     if (verbose) {
-        message(paste(
-            Sys.time(),
-            "findRegions: segmenting information"
-        ))
+        cli::cli_inform(c("i" = "{format(Sys.time())} findRegions: segmenting information"))
     }
     segments <- .getSegmentsRle(x = fstats, cutoff = cutoff, ...)
 
@@ -184,10 +182,7 @@ findRegions <- function(
     ## Stop if there are no segments
     if (!any(hasInfo)) {
         if (verbose) {
-            message(paste(
-                Sys.time(),
-                "findRegions: found no segments to work with!!"
-            ))
+            cli::cli_inform(c("i" = "{format(Sys.time())} findRegions: found no segments to work with!!"))
         }
         return(NULL)
     }
@@ -197,10 +192,7 @@ findRegions <- function(
 
     ## Find the actual DERs
     if (verbose) {
-        message(paste(
-            Sys.time(),
-            "findRegions: identifying candidate regions"
-        ))
+        cli::cli_inform(c("i" = "{format(Sys.time())} findRegions: identifying candidate regions"))
     }
     ders <- lapply(segments, function(fcut) {
         ## Merge with segment ranges
@@ -246,10 +238,7 @@ findRegions <- function(
 
             ## Identify clusters
             if (verbose) {
-                message(paste(
-                    Sys.time(),
-                    "findRegions: identifying region clusters"
-                ))
+                cli::cli_inform(c("i" = "{format(Sys.time())} findRegions: identifying region clusters"))
             }
             regionPos <- coverage(res[[i]])[[chr]]
             runValue(regionPos) <- as.logical(runValue(regionPos))
@@ -368,10 +357,8 @@ findRegions <- function(
 
     ## Select the cutoff
     if (verbose) {
-        message(paste(
-            Sys.time(),
-            ".getSegmentsRle: segmenting with cutoff(s)",
-            paste(cutoff, collapse = ", ")
+        cli::cli_inform(c(
+            "i" = "{format(Sys.time())} .getSegmentsRle: segmenting with cutoff(s) {paste(cutoff, collapse = ', ')}"
         ))
     }
     stopifnot(length(cutoff) <= 2)

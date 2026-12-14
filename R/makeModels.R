@@ -61,10 +61,16 @@ makeModels <- function(
     ## Check that the columns match
     numcol <- length(sampleDepths)
     if (!testIntercept & numcol != NROW(testvars)) {
-        stop("The length of 'testvars' and the number of sample library size adjustments do not match.")
+        cli::cli_abort(c(
+            "The length of {.arg testvars} and the number of sample library size adjustments do not match.",
+            "x" = "{.arg testvars} has length {NROW(testvars)} but there are {numcol} sample library size adjustments."
+        ))
     }
     if (!is.null(adjustvars) & NROW(adjustvars) != numcol) {
-        stop("The dimensions of 'adjustvars' should match with the number of library size adjustments.")
+        cli::cli_abort(c(
+            "The dimensions of {.arg adjustvars} should match with the number of library size adjustments.",
+            "x" = "{.arg adjustvars} has {NROW(adjustvars)} rows but there are {numcol} sample library size adjustments."
+        ))
     }
 
     ## To avoid a warning in R CMD check
@@ -111,11 +117,9 @@ makeModels <- function(
     if (qr(mod)$rank != ncol(mod)) {
         r <- qr(mod)$rank
         drop.mod.col <- colnames(mod)[(r + 1):ncol(mod)]
-        warning(paste(
-            "Dropping from the alternative model matrix (mod) the column(s)",
-            paste(drop.mod.col, collapse = ", "),
-            "as the matrix is not full rank."
-        ))
+        cli::cli_warn(
+            "Dropping from the alternative model matrix ({.code mod}) the column{?s} {.val {drop.mod.col}} as the matrix is not full rank."
+        )
         mod <- mod[, seq_len(r), drop = FALSE]
         stopifnot(ncol(mod) > 0)
 
@@ -126,11 +130,9 @@ makeModels <- function(
             mod0 <- mod0[, !colnames(mod0) %in% drop.mod0.col,
                 drop = FALSE
             ]
-            warning(paste(
-                "Dropping from the null model matrix (mod0) the column(s)",
-                paste(drop.mod0.col, collapse = ", "),
-                "as they were dropped in the alternative model matrix (mod)."
-            ))
+            cli::cli_warn(
+                "Dropping from the null model matrix ({.code mod0}) the column{?s} {.val {drop.mod0.col}} as {?it was/they were} dropped in the alternative model matrix ({.code mod})."
+            )
         }
         stopifnot(ncol(mod0) > 0)
     }

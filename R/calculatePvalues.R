@@ -211,10 +211,7 @@ calculatePvalues <- function(
 
     ## Identify the data segments
     if (verbose) {
-        message(paste(
-            Sys.time(),
-            "calculatePvalues: identifying data segments"
-        ))
+        cli::cli_inform(c("i" = "{format(Sys.time())} calculatePvalues: identifying data segments"))
     }
 
     ## Extract data
@@ -224,9 +221,7 @@ calculatePvalues <- function(
     mclapplyIndex <- coveragePrep$mclapplyIndex
     coverageProcessed <- coveragePrep$coverageProcessed
 
-    if (is.null(lowMemDir) & is.null(coverageProcessed)) {
-        stop("preprocessCoverage() was used with a non-null 'lowMemDir', so please specify 'lowMemDir'.")
-    }
+    .check_lowMemDir(lowMemDir, coverageProcessed)
     rm(coveragePrep)
 
     ## Avoid re-calculating possible candidate DERs for every
@@ -305,10 +300,8 @@ calculatePvalues <- function(
 
     for (i in seq_along(seeds)) {
         if (verbose) {
-            message(paste(
-                Sys.time(),
-                "calculatePvalues: calculating F-statistics for permutation",
-                i, "and seed", seeds[i]
+            cli::cli_inform(c(
+                "i" = "{format(Sys.time())} calculatePvalues: calculating F-statistics for permutation {i} and seed {seeds[i]}"
             ))
         }
 
@@ -331,7 +324,7 @@ calculatePvalues <- function(
 
         if (smooth) {
             if (verbose) {
-                message(paste(Sys.time(), "calculatePvalues: smoothing F-statistics for permutation", i))
+                cli::cli_inform(c("i" = "{format(Sys.time())} calculatePvalues: smoothing F-statistics for permutation {i}"))
             }
             fstats.output <- .smootherFstats(fstats = fstats.output, position = position, weights = weights, smoothFunction = smoothFunction, ...)
         }
@@ -372,10 +365,7 @@ calculatePvalues <- function(
 
         ## Calculate pvalues
         if (verbose) {
-            message(paste(
-                Sys.time(),
-                "calculatePvalues: calculating the p-values"
-            ))
+            cli::cli_inform(c("i" = "{format(Sys.time())} calculatePvalues: calculating the p-values"))
         }
         regs$pvalues <- .calcPval(regs$area, nullareas)
         regs$significant <- factor(regs$pvalues < significantCut[1],
@@ -399,7 +389,7 @@ calculatePvalues <- function(
                 FALSE
             ))
         } else {
-            message(paste(Sys.time(), "calculatePvalues: skipping q-value calculation."))
+            cli::cli_inform(c("i" = "{format(Sys.time())} calculatePvalues: skipping q-value calculation."))
             qvalues <- rep(NA, length(regs$pvalues))
             sigQval <- rep(NA, length(regs$pvalues))
         }
@@ -407,10 +397,7 @@ calculatePvalues <- function(
         regs$significantQval <- sigQval
     } else {
         if (verbose) {
-            message(paste(
-                Sys.time(),
-                "calculatePvalues: no null regions found. Skipping p-value calculation."
-            ))
+            cli::cli_inform(c("i" = "{format(Sys.time())} calculatePvalues: no null regions found. Skipping p-value calculation."))
         }
         regs$pvalues <- rep(NA, length(regs))
         regs$significant <- rep(NA, length(regs))

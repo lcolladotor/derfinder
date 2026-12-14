@@ -39,3 +39,17 @@
     result <- do.call(fun, input)
     return(result)
 }
+
+## Check that 'lowMemDir' was specified when preprocessCoverage() used it.
+## Used by calculateStats() and calculatePvalues().
+.check_lowMemDir <- function(lowMemDir, coverageProcessed,
+        call = rlang::caller_env()) {
+    if (is.null(lowMemDir) && is.null(coverageProcessed)) {
+        cli::cli_abort(c(
+            "{.arg lowMemDir} must be specified.",
+            "i" = "{.fn preprocessCoverage} was used with a non-NULL
+            {.arg lowMemDir}, so please use the same {.arg lowMemDir} here."
+        ), call = call)
+    }
+    invisible(TRUE)
+}

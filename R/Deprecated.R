@@ -95,7 +95,10 @@ advancedArg <- function(fun, package = "derfinder", browse = interactive()) {
     ## Find function
     i <- which(query_map$fun == fun)
     if (length(i) == 0) {
-        stop(paste0("Invalid option. 'fun' should match one of '", paste(query_map$fun, collapse = "', '"), "'."))
+        cli::cli_abort(c(
+            "{.arg fun} must be one of {.or {.val {query_map$fun}}}.",
+            "x" = "You supplied {.val {fun}}."
+        ))
     }
 
     ## Build url

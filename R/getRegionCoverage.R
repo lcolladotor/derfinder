@@ -125,7 +125,7 @@ getRegionCoverage <- function(
         function(chr, covInfo, g, totalMapped, verbose) {
             ## Parallel by chr, so no point in using mc.cores beyond the number of chrs
             if (verbose) {
-                message(paste(Sys.time(), "getRegionCoverage: processing", chr))
+                cli::cli_inform(c("i" = "{format(Sys.time())} getRegionCoverage: processing {chr}"))
             }
 
 
@@ -140,7 +140,9 @@ getRegionCoverage <- function(
                 } else if (is.null(covInfo$position)) {
                     yy <- covInfo$coverage[ranges(g), ]
                 } else {
-                    stop("It seems that you have filtered the coverage but your 'regions' object is missing the 'indexStart' and 'indexEnd' information produced by findRegions().")
+                    cli::cli_abort(c(
+                        "It seems that you have filtered the coverage but your {.arg regions} object is missing the {.field indexStart} and {.field indexEnd} information produced by {.fn findRegions}."
+                    ))
                 }
             } else {
                 yy <- covInfo[ranges(g), ] # better subset
@@ -160,10 +162,7 @@ getRegionCoverage <- function(
             res <- split(as.data.frame(yy), ind)
 
             if (verbose) {
-                message(paste(
-                    Sys.time(), "getRegionCoverage: done processing",
-                    chr
-                ))
+                cli::cli_inform(c("i" = "{format(Sys.time())} getRegionCoverage: done processing {chr}"))
             }
 
             ## Done
@@ -193,7 +192,7 @@ getRegionCoverage <- function(
 .load_fullCov <- function(files, regs, fun, ...) {
     stopifnot(!is.null(files))
     if (.advanced_argument("verbose", TRUE, ...)) {
-        message(paste(Sys.time(), fun, ": attempting to load coverage data from 'files'."))
+        cli::cli_inform(c("i" = "{format(Sys.time())} {fun}: attempting to load coverage data from {.arg files}."))
     }
 
     ## If no protection was specified for calculating the coverage, then

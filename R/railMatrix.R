@@ -238,7 +238,11 @@ railMatrix <- function(
 .railMatChrRegion <- function(
         regions, sampleFiles, chr, mappedPerXM, L,
         verbose = TRUE, verboseLoad = TRUE, chrlen, BPPARAM.railChr) {
-    if (verbose) message(paste(Sys.time(), "railMatrix: processing regions", paste(range(as.integer(names(regions))), collapse = " to ")))
+    if (verbose) {
+        cli::cli_inform(c(
+            "i" = "{format(Sys.time())} railMatrix: processing regions {paste(range(as.integer(names(regions))), collapse = ' to ')}"
+        ))
+    }
 
     ## Get the region coverage matrix
     covMat <- bpmapply(.railMatChrRegionCov, sampleFiles, mappedPerXM, L,
@@ -264,7 +268,9 @@ railMatrix <- function(
 .railMatChrRegionCov <- function(
         sampleFile, mappedPerXM, L, chr, regs,
         verbose = TRUE) {
-    if (verbose) message(paste(Sys.time(), "railMatrix: processing file", sampleFile))
+    if (verbose) {
+        cli::cli_inform(c("i" = "{format(Sys.time())} railMatrix: processing file {sampleFile}"))
+    }
 
     ## Based on http://bioconductor.org/developers/how-to/web-query/
     ## and https://github.com/leekgroup/recount/commit/8da982b309e2d19638166f263057d9f85bb64e3f
@@ -280,7 +286,12 @@ railMatrix <- function(
         Sys.sleep(runif(n = 1, min = 2, max = 5))
         N.TRIES <- N.TRIES - 1L
     }
-    if (N.TRIES == 0L) stop(conditionMessage(regCov))
+    if (N.TRIES == 0L) {
+        cli::cli_abort(
+            "Failed to load {.file {sampleFile}} after 3 attempts.",
+            parent = regCov
+        )
+    }
 
     regCov <- regCov[[chr]]
     if (!is.null(mappedPerXM)) {
