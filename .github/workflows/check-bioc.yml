@@ -70,7 +70,12 @@ env:
   has_RUnit: 'false'
   cache-version: 'cache-v1'
   run_docker: 'false'
-  bioc_version: 'bioc-devel'
+  ## Temporarily using 'bioc-release' instead of 'bioc-devel' since rtracklayer
+  ## is not available in Bioconductor devel (3.25) as of 2026-12-12, which blocks
+  ## installing derfinder's dependencies (such as GenomicFeatures, GenomicFiles,
+  ## and bumphunter) and deploying its pkgdown website. Switch back to
+  ## 'bioc-devel' once rtracklayer is available again.
+  bioc_version: 'bioc-release'
   ## Valid options are:
   ##    "bioc-release"
   ##    "bioc-devel"
