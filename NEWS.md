@@ -1,3 +1,10 @@
+# derfinder 1.49.3
+
+BUG FIXES
+
+* Fixed the `R CMD check` NOTE about "Lost braces" in the documentation of
+`createBwSample()`, `sampleDepth()`, and the deprecated functions.
+
 # derfinder 1.49.2
 
 SIGNIFICANT USER-VISIBLE CHANGES

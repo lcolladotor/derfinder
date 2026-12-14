@@ -4,9 +4,9 @@
 #' Corrada's group proposed calculating the sum of the coverage for genes below
 #' a given sample quantile. In this function, we calculate the sample quantiles
 #' of interest by sample, and then the sum of the coverage for bases below or
-#' equal to quantiles of interest. The resulting values are transformed {log2(x
-#' + scalefac)} to avoid very large numbers that could potentially affect the
-#' stability of the F-statistics calculation. The sample coverage adjustments
+#' equal to quantiles of interest. The resulting values are transformed with
+#' `log2(x + scalefac)` to avoid very large numbers that could potentially
+#' affect the stability of the F-statistics calculation. The sample coverage adjustments
 #' are then used in [makeModels] for constructing the null and alternative
 #' models.
 #'
