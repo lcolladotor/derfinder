@@ -56,7 +56,7 @@ bw
 \seealso{
 \link[GenomicRanges:GRanges-class]{GRanges},
 \link[rtracklayer:BigWigFile]{export.bw},
-link{coerceGR}
+\link{coerceGR}
 }
 \author{
 Leonardo Collado-Torres

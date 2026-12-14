@@ -28,7 +28,7 @@
 #' @author Leonardo Collado-Torres
 #' @seealso [GRanges][GenomicRanges::GRanges-class],
 #' [export.bw][rtracklayer::BigWigFile-class],
-#' link{coerceGR}
+#' [coerceGR]
 #' @export
 #'
 #' @importMethodsFrom rtracklayer export

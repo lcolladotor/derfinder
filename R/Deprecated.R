@@ -15,7 +15,7 @@
 #'
 #' The following functions are deprecated and will be made defunct.
 #'
-#' \itemize{
+#' \describe{
 #'     \item{advancedArg}{ Not needed now that the advanced arguments are
 #'     documented on the help pages of each function.}
 #' }

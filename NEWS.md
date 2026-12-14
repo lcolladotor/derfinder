@@ -1,7 +1,14 @@
-# derfinder 1.48.1
+# derfinder 1.48.2
 
 * This release version now has the same code as the development version
-1.49.2, with the changes listed below for versions 1.49.1 to 1.49.2.
+1.49.3, with the changes listed below for versions 1.49.1 to 1.49.3.
+
+# derfinder 1.49.3
+
+BUG FIXES
+
+* Fixed the `R CMD check` NOTE about "Lost braces" in the documentation of
+`createBwSample()`, `sampleDepth()`, and the deprecated functions.
 
 # derfinder 1.49.2
 
