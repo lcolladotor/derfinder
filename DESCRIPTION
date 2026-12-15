@@ -2,8 +2,8 @@ Package: derfinder
 Type: Package
 Title: Annotation-agnostic differential expression analysis of RNA-seq data at
     base-pair resolution via the DER Finder approach
-Version: 1.49.3
-Date: 2026-12-13
+Version: 1.49.4
+Date: 2026-12-15
 Authors@R: c(person("Leonardo", "Collado-Torres", role = c("aut", "cre"), email
     = "lcolladotor@gmail.com", comment = c(ORCID = "0000-0003-2140-308X")),
     person(c("Alyssa", "C."), "Frazee", role = c("ctb"),
@@ -11,7 +11,9 @@ Authors@R: c(person("Leonardo", "Collado-Torres", role = c("aut", "cre"), email
     role = "aut", email = "andrew.jaffe@libd.org",
     comment = c(ORCID = "0000-0001-6886-1454")), person(c("Jeffrey", "T."),
     "Leek", role = c("aut", "ths"), email = "jtleek@gmail.com",
-    comment = c(ORCID = "0000-0002-2873-2671")))
+    comment = c(ORCID = "0000-0002-2873-2671")),
+    person("Nicholas", "Eagles", role = "ctb",
+    email = "nickeagles77@gmail.com", comment = c(ORCID = "0000-0002-9808-5254")))
 Depends:
     R (>= 3.5.0)
 Imports:
@@ -65,6 +67,6 @@ URL: https://github.com/lcolladotor/derfinder,
 BugReports: https://support.bioconductor.org/tag/derfinder
 biocViews: DifferentialExpression, Sequencing, RNASeq, ChIPSeq,
     DifferentialPeakCalling, Software, ImmunoOncology, Coverage
-RoxygenNote: 7.3.2
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.2

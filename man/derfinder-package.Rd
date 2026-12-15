@@ -12,7 +12,8 @@ This package provides functions for annotation-agnostic differential expression 
 Useful links:
 \itemize{
   \item \url{https://github.com/lcolladotor/derfinder}
-  \item Report bugs at \url{https://support.bioconductor.org/t/derfinder/}
+  \item \url{https://lcolladotor.github.io/derfinder/}
+  \item Report bugs at \url{https://support.bioconductor.org/tag/derfinder}
 }
 
 }
@@ -21,6 +22,7 @@ Useful links:
 
 Authors:
 \itemize{
+  \item Leonardo Collado-Torres \email{lcolladotor@gmail.com} (\href{https://orcid.org/0000-0003-2140-308X}{ORCID})
   \item Andrew E. Jaffe \email{andrew.jaffe@libd.org} (\href{https://orcid.org/0000-0001-6886-1454}{ORCID})
   \item Jeffrey T. Leek \email{jtleek@gmail.com} (\href{https://orcid.org/0000-0002-2873-2671}{ORCID}) [thesis advisor]
 }
@@ -28,6 +30,7 @@ Authors:
 Other contributors:
 \itemize{
   \item Alyssa C. Frazee \email{alyssa.frazee@gmail.com} [contributor]
+  \item Nicholas Eagles \email{nickeagles77@gmail.com} (\href{https://orcid.org/0000-0002-9808-5254}{ORCID}) [contributor]
 }
 
 }

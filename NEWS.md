@@ -1,3 +1,10 @@
+# derfinder 1.49.4
+
+SIGNIFICANT USER-VISIBLE CHANGES
+
+* Added Nicholas J. Eagles (@Nick-Eagles) as a contributor (`ctb`). Nick
+helps maintain `derfinder`.
+
 # derfinder 1.49.3
 
 BUG FIXES
