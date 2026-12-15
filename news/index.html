@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">derfinder</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.49.3</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.49.5</span>
       </span>
     </div>
 
@@ -60,6 +60,16 @@
       <small>Source: <a href="https://github.com/lcolladotor/derfinder/blob/devel/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.49.5" id="derfinder-1495">derfinder 1.49.5<a class="anchor" aria-label="anchor" href="#derfinder-1495"></a></h2>
+<p>BUG FIXES</p>
+<ul><li>Restored the imports that <code>roxygen2</code> 8.1.2 dropped from the <code>NAMESPACE</code> in version 1.49.4, such as <code><a href="https://rdrr.io/pkg/Rsamtools/man/ScanBamParam-class.html" class="external-link">Rsamtools::scanBamFlag()</a></code> and <code><a href="https://rdrr.io/pkg/Rsamtools/man/BamFile-class.html" class="external-link">Rsamtools::BamFile()</a></code>. <code>roxygen2</code> 8 ignores the continuation lines of a multi-line <code>@importFrom</code> or <code>@importMethodsFrom</code> tag, so each of those tags is now written on its own line. This fixes <code><a href="../reference/loadCoverage.html">loadCoverage()</a></code> on BAM files, which failed with “object ‘scanBamFlag’ not found”.</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.49.4" id="derfinder-1494">derfinder 1.49.4<a class="anchor" aria-label="anchor" href="#derfinder-1494"></a></h2>
+<p>SIGNIFICANT USER-VISIBLE CHANGES</p>
+<ul><li>Added Nicholas J. Eagles (<a href="https://github.com/Nick-Eagles" class="external-link">@Nick-Eagles</a>) as a contributor (<code>ctb</code>). Nick helps maintain <code>derfinder</code>.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="1.49.3" id="derfinder-1493">derfinder 1.49.3<a class="anchor" aria-label="anchor" href="#derfinder-1493"></a></h2>
 <p>BUG FIXES</p>
