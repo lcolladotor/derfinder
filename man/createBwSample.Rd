@@ -36,7 +36,7 @@ the output from \link{coerceGR}.
 Given the output of \link{fullCoverage}, this function coerces the coverage
 to a \link[GenomicRanges:GRanges-class]{GRanges} object using \link{coerceGR} and then
 exports the coverage to a BigWig file using
-\link[rtracklayer:BigWigFile]{export.bw}.
+\link[rtracklayer:BigWigFile-class]{export.bw}.
 }
 \examples{
 ## Create a small fullCov object with data only for chr21
@@ -55,7 +55,7 @@ bw
 }
 \seealso{
 \link[GenomicRanges:GRanges-class]{GRanges},
-\link[rtracklayer:BigWigFile]{export.bw},
+\link[rtracklayer:BigWigFile-class]{export.bw},
 \link{coerceGR}
 }
 \author{

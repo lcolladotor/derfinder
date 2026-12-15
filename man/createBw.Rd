@@ -56,7 +56,7 @@ bws[[2]]
 }
 \seealso{
 \link[GenomicRanges:GRangesList-class]{GRangesList},
-\link[rtracklayer:BigWigFile]{export.bw},
+\link[rtracklayer:BigWigFile-class]{export.bw},
 \link{createBwSample}, \link{coerceGR}
 }
 \author{

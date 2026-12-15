@@ -28,83 +28,92 @@ export(regionMatrix)
 export(sampleDepth)
 import(S4Vectors)
 importFrom(BiocGenerics,path)
-importFrom(BiocParallel,SerialParam)
-importFrom(BiocParallel,SnowParam)
-importFrom(BiocParallel,bplapply)
-importFrom(BiocParallel,bpmapply)
-importFrom(BiocParallel,bpworkers)
-importFrom(GenomeInfoDb,mapSeqlevels)
-importFrom(GenomeInfoDb,renameSeqlevels)
+importFrom(BiocParallel,
+  SerialParam,
+  SnowParam,
+  bplapply,
+  bpmapply,
+  bpworkers
+)
+importFrom(GenomeInfoDb,
+  mapSeqlevels,
+  renameSeqlevels
+)
 importFrom(GenomicAlignments,readGAlignments)
-importFrom(GenomicFeatures,'isActiveSeq<-')
-importFrom(GenomicFeatures,exonsBy)
-importFrom(GenomicFeatures,fiveUTRsByTranscript)
-importFrom(GenomicFeatures,intronsByTranscript)
-importFrom(GenomicFeatures,isActiveSeq)
-importFrom(GenomicFeatures,threeUTRsByTranscript)
+importFrom(GenomicFeatures,
+  "isActiveSeq<-",
+  intronsByTranscript,
+  isActiveSeq
+)
 importFrom(GenomicFiles,reduceByFile)
-importFrom(GenomicRanges,GRanges)
-importFrom(GenomicRanges,GRangesList)
-importFrom(GenomicRanges,seqnames)
-importFrom(GenomicRanges,tileGenome)
+importFrom(GenomicRanges,
+  GRanges,
+  GRangesList,
+  seqnames,
+  tileGenome
+)
 importFrom(Hmisc,wtd.quantile)
-importFrom(IRanges,CharacterList)
-importFrom(IRanges,IRanges)
-importFrom(IRanges,IntegerList)
-importFrom(IRanges,RleList)
-importFrom(IRanges,Views)
-importFrom(IRanges,end)
-importFrom(IRanges,nrow)
-importFrom(IRanges,ranges)
-importFrom(IRanges,reduce)
-importFrom(IRanges,runLength)
-importFrom(IRanges,slice)
-importFrom(IRanges,start)
-importFrom(IRanges,width)
-importFrom(Rsamtools,BamFile)
-importFrom(Rsamtools,BamFileList)
-importFrom(Rsamtools,ScanBamParam)
-importFrom(Rsamtools,idxstatsBam)
-importFrom(Rsamtools,scanBamFlag)
-importFrom(Rsamtools,scanBamHeader)
-importFrom(Seqinfo,'seqlengths<-')
-importFrom(Seqinfo,seqlengths)
-importFrom(Seqinfo,seqlevels)
-importFrom(Seqinfo,seqlevelsInUse)
-importFrom(bumphunter,annotateTranscripts)
-importFrom(bumphunter,locfitByCluster)
-importFrom(bumphunter,matchGenes)
-importFrom(bumphunter,runmedByCluster)
+importFrom(IRanges,
+  CharacterList,
+  IRanges,
+  IntegerList,
+  RleList,
+  Views,
+  end,
+  nrow,
+  ranges,
+  reduce,
+  runLength,
+  slice,
+  start,
+  width
+)
+importFrom(Rsamtools,
+  BamFileList,
+  ScanBamParam,
+  idxstatsBam,
+  scanBamHeader
+)
+importFrom(Seqinfo,
+  "seqlengths<-",
+  seqlengths,
+  seqlevels,
+  seqlevelsInUse
+)
+importFrom(bumphunter,
+  annotateTranscripts,
+  locfitByCluster,
+  matchGenes,
+  runmedByCluster
+)
 importFrom(derfinderHelper,fstats.apply)
-importFrom(methods,formalArgs)
-importFrom(methods,is)
+importFrom(methods,
+  formalArgs,
+  is
+)
 importFrom(qvalue,qvalue)
-importFrom(rtracklayer,BigWigFile)
-importFrom(rtracklayer,BigWigFileList)
-importFrom(stats,qf)
-importFrom(stats,runif)
+importFrom(rtracklayer,
+  BigWigFile,
+  BigWigFileList
+)
+importFrom(stats,
+  qf,
+  runif
+)
 importFrom(utils,browseURL)
 importMethodsFrom(AnnotationDbi,select)
 importMethodsFrom(GenomicFeatures,promoters)
 importMethodsFrom(GenomicRanges,'$')
 importMethodsFrom(GenomicRanges,'$<-')
 importMethodsFrom(GenomicRanges,'[')
-importMethodsFrom(GenomicRanges,'[<-')
 importMethodsFrom(GenomicRanges,'names<-')
-importMethodsFrom(GenomicRanges,'strand<-')
-importMethodsFrom(GenomicRanges,as.data.frame)
-importMethodsFrom(GenomicRanges,countOverlaps)
 importMethodsFrom(GenomicRanges,coverage)
-importMethodsFrom(GenomicRanges,disjoin)
-importMethodsFrom(GenomicRanges,findOverlaps)
-importMethodsFrom(GenomicRanges,gaps)
 importMethodsFrom(GenomicRanges,isDisjoint)
 importMethodsFrom(GenomicRanges,length)
 importMethodsFrom(GenomicRanges,names)
 importMethodsFrom(GenomicRanges,reduce)
 importMethodsFrom(GenomicRanges,resize)
 importMethodsFrom(GenomicRanges,sort)
-importMethodsFrom(GenomicRanges,strand)
 importMethodsFrom(GenomicRanges,width)
 importMethodsFrom(IRanges,'[')
 importMethodsFrom(IRanges,'[<-')
@@ -121,7 +130,6 @@ importMethodsFrom(IRanges,median)
 importMethodsFrom(IRanges,names)
 importMethodsFrom(IRanges,ncol)
 importMethodsFrom(IRanges,nrow)
-importMethodsFrom(IRanges,order)
 importMethodsFrom(IRanges,quantile)
 importMethodsFrom(IRanges,rbind)
 importMethodsFrom(IRanges,relist)
