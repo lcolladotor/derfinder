@@ -65,7 +65,7 @@
 #' @importFrom IRanges RleList
 #' @import S4Vectors
 #' @importMethodsFrom IRanges cbind '[' length
-#' order unlist nrow
+#' @importMethodsFrom IRanges order unlist nrow
 #' @importFrom qvalue qvalue
 #'
 #' @details If you want to calculate the FWER adjusted P-values, supply

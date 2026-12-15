@@ -25,7 +25,8 @@
 #' @export
 #'
 #' @importFrom GenomicFeatures isActiveSeq 'isActiveSeq<-' intronsByTranscript
-#' fiveUTRsByTranscript threeUTRsByTranscript exonsBy
+#' @importFrom GenomicFeatures fiveUTRsByTranscript
+#' @importFrom GenomicFeatures threeUTRsByTranscript exonsBy
 #' @importFrom IRanges CharacterList IntegerList
 #' @import S4Vectors
 #' @importFrom GenomicRanges GRangesList seqnames
@@ -33,8 +34,9 @@
 #' @importFrom GenomeInfoDb renameSeqlevels
 #' @importMethodsFrom AnnotationDbi select
 #' @importMethodsFrom GenomicRanges names 'names<-' reduce '$'
-#' '$<-' '[' '[<-' sort disjoin length findOverlaps
-#' strand 'strand<-' gaps width
+#' @importMethodsFrom GenomicRanges '$<-' '[' '[<-' sort disjoin
+#' @importMethodsFrom GenomicRanges length findOverlaps
+#' @importMethodsFrom GenomicRanges strand 'strand<-' gaps width
 #' @importMethodsFrom IRanges names unlist relist length lapply '['
 #' @import S4Vectors
 #' @importMethodsFrom GenomicFeatures promoters

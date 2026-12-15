@@ -43,7 +43,7 @@
 #' @importFrom Seqinfo seqlevels
 #' @importFrom GenomeInfoDb renameSeqlevels
 #' @importMethodsFrom GenomicRanges names 'names<-' length '$'
-#' countOverlaps findOverlaps '['
+#' @importMethodsFrom GenomicRanges countOverlaps findOverlaps '['
 #' @importFrom methods is
 #' @import S4Vectors
 #'

@@ -1,3 +1,14 @@
+# derfinder 1.48.4
+
+BUG FIXES
+
+* Restored the imports that `roxygen2` 8.1.2 dropped from the `NAMESPACE` in
+version 1.48.3, such as `Rsamtools::scanBamFlag()` and `Rsamtools::BamFile()`.
+`roxygen2` 8 ignores the continuation lines of a multi-line `@importFrom` or
+`@importMethodsFrom` tag, so each of those tags is now written on its own line.
+This fixes `loadCoverage()` on BAM files, which failed with "object
+'scanBamFlag' not found".
+
 # derfinder 1.48.3
 
 SIGNIFICANT USER-VISIBLE CHANGES

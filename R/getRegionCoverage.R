@@ -45,7 +45,7 @@
 #' @importFrom Seqinfo seqlevels seqlevelsInUse
 #' @importFrom GenomeInfoDb renameSeqlevels mapSeqlevels
 #' @importMethodsFrom GenomicRanges names 'names<-' length '[' coverage sort
-#' width '$'
+#' @importMethodsFrom GenomicRanges width '$'
 #' @importMethodsFrom IRanges as.data.frame
 #' @importFrom IRanges IRanges
 #' @import S4Vectors

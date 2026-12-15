@@ -92,7 +92,7 @@
 #' @export
 #' @importFrom BiocGenerics path
 #' @importFrom Rsamtools BamFileList scanBamHeader ScanBamParam
-#' scanBamFlag BamFile
+#' @importFrom Rsamtools scanBamFlag BamFile
 #' @importFrom GenomicAlignments readGAlignments
 #' @importFrom IRanges IRanges
 #' @importFrom rtracklayer BigWigFileList BigWigFile
