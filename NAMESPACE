@@ -42,8 +42,11 @@ importFrom(GenomeInfoDb,
 importFrom(GenomicAlignments,readGAlignments)
 importFrom(GenomicFeatures,
   "isActiveSeq<-",
+  exonsBy,
+  fiveUTRsByTranscript,
   intronsByTranscript,
-  isActiveSeq
+  isActiveSeq,
+  threeUTRsByTranscript
 )
 importFrom(GenomicFiles,reduceByFile)
 importFrom(GenomicRanges,
@@ -69,9 +72,11 @@ importFrom(IRanges,
   width
 )
 importFrom(Rsamtools,
+  BamFile,
   BamFileList,
   ScanBamParam,
   idxstatsBam,
+  scanBamFlag,
   scanBamHeader
 )
 importFrom(Seqinfo,
@@ -106,14 +111,22 @@ importMethodsFrom(GenomicFeatures,promoters)
 importMethodsFrom(GenomicRanges,'$')
 importMethodsFrom(GenomicRanges,'$<-')
 importMethodsFrom(GenomicRanges,'[')
+importMethodsFrom(GenomicRanges,'[<-')
 importMethodsFrom(GenomicRanges,'names<-')
+importMethodsFrom(GenomicRanges,'strand<-')
+importMethodsFrom(GenomicRanges,as.data.frame)
+importMethodsFrom(GenomicRanges,countOverlaps)
 importMethodsFrom(GenomicRanges,coverage)
+importMethodsFrom(GenomicRanges,disjoin)
+importMethodsFrom(GenomicRanges,findOverlaps)
+importMethodsFrom(GenomicRanges,gaps)
 importMethodsFrom(GenomicRanges,isDisjoint)
 importMethodsFrom(GenomicRanges,length)
 importMethodsFrom(GenomicRanges,names)
 importMethodsFrom(GenomicRanges,reduce)
 importMethodsFrom(GenomicRanges,resize)
 importMethodsFrom(GenomicRanges,sort)
+importMethodsFrom(GenomicRanges,strand)
 importMethodsFrom(GenomicRanges,width)
 importMethodsFrom(IRanges,'[')
 importMethodsFrom(IRanges,'[<-')
@@ -130,6 +143,7 @@ importMethodsFrom(IRanges,median)
 importMethodsFrom(IRanges,names)
 importMethodsFrom(IRanges,ncol)
 importMethodsFrom(IRanges,nrow)
+importMethodsFrom(IRanges,order)
 importMethodsFrom(IRanges,quantile)
 importMethodsFrom(IRanges,rbind)
 importMethodsFrom(IRanges,relist)

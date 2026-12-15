@@ -53,7 +53,7 @@
 #' @importFrom Seqinfo seqlevels seqlevelsInUse
 #' @importFrom GenomeInfoDb renameSeqlevels mapSeqlevels
 #' @importMethodsFrom GenomicRanges names 'names<-' length '[' coverage sort
-#' width strand as.data.frame
+#' @importMethodsFrom GenomicRanges width strand as.data.frame
 #' @importMethodsFrom IRanges as.data.frame
 #' @import S4Vectors
 #' @importFrom BiocParallel bplapply bpmapply
